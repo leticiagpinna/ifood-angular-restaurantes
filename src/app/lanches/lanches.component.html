@@ -1,0 +1,55 @@
+<div class="lanches-page">
+  <div class="search-bar">
+    <span class="search-icon">&#128269;</span>
+    <input type="text" placeholder="Search" [(ngModel)]="busca" />
+    <select [(ngModel)]="tipoSelecionado" style="margin-inline-start:16px; border-radius:16px; border:none; padding:8px;" *ngIf="tipos && tipos.length">
+      <option value="">Todos os tipos</option>
+      <option *ngFor="let tipo of tipos" [value]="tipo">{{ tipo | titlecase }}</option>
+    </select>
+    <select [(ngModel)]="bairroSelecionado" style="margin-inline-start:16px; border-radius:16px; border:none; padding:8px;" *ngIf="bairros && bairros.length">
+      <option value="">Todos os bairros</option>
+      <option *ngFor="let bairro of bairros" [value]="bairro">{{ bairro }}</option>
+    </select>
+  </div>
+  <h1 class="title">Restaurants Near You</h1>
+  <div class="cards-grid">
+    <div class="card" *ngFor="let r of restaurantesFiltrados">
+      <div class="card-img">
+        <img [src]="r.imagem" [alt]="r.nome" />
+        <span class="fav-icon">&#10084;</span>
+      </div>
+      <div class="card-info">
+        <div class="card-name">{{ r.nome }}</div>
+        <div class="card-time">&#8226; {{ r.tempo }}</div>
+        <div style="font-size:0.9rem; color:#8c2f24;">{{ r.tipo }} - {{ r.bairro }}</div>
+        <button (click)="fazerPedido(r)" style="margin-block-start:8px; border-radius:16px; border:none; background:#8c2f24; color:#fff; padding:8px 16px; cursor:pointer;">Pedir agora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80" alt="Vegan" />
+        <span class="fav-icon">&#10084;</span>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Vegan</div>
+        <div class="card-time">&#8226; 20-30 min</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1464306076886-debede6bbf09?auto=format&fit=crop&w=400&q=80" alt="Sushi" />
+        <span class="fav-icon">&#10084;</span>
+      </div>
+      <div class="card-info">
+        <div class="card-name">Sushi</div>
+        <div class="card-time">&#8226; 20-30 min</div>
+      </div>
+    </div>
+
+
+
+
